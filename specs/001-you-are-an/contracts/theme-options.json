@@ -1,0 +1,36 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "Magix Theme Options",
+  "description": "Schema for the theme options saved in the WordPress database.",
+  "type": "object",
+  "properties": {
+    "typography": {
+      "type": "object",
+      "properties": {
+        "body_font": { "type": "string" },
+        "heading_font": { "type": "string" }
+      }
+    },
+    "color_schemes": {
+      "type": "object",
+      "properties": {
+        "primary_color": { "type": "string", "pattern": "^#([A-Fa-f0-9]{6}|[A-Fa-f0-9]{3})$" },
+        "accent_color": { "type": "string", "pattern": "^#([A-Fa-f0-9]{6}|[A-Fa-f0-9]{3})$" }
+      }
+    },
+    "header_settings": {
+      "type": "object",
+      "properties": {
+        "layout": { "type": "string", "enum": ["standard", "centered", "minimal"] },
+        "is_sticky": { "type": "boolean" }
+      }
+    },
+    "performance_settings": {
+      "type": "object",
+      "properties": {
+        "smooth_scroll": { "type": "boolean" },
+        "preloader_type": { "type": "string", "enum": ["none", "fade", "spinner"] }
+      }
+    }
+  }
+}
